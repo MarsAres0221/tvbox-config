@@ -1,22 +1,28 @@
 # live/
 
-影视仓的直播源播放列表（TVBox live.txt 格式），由 `live-sources.ps1` 生成。
+影视仓 / TVBox 直播源播放列表（`live.txt` 格式，UTF-8 无 BOM）。
 
-| 文件 | 频道数 |
-|---|---|
-| cctv.txt | 17（CCTV1–17） |
-| weishi.txt | 36（各卫视） |
-| zhejiang.txt | 8（浙江卫视 / 4K / 钱江都市 / 经济生活 / 民生休闲 / 教科影视 / 公共新闻 / 少儿） |
+> 自 2026-12-24 起，内容同步自 `MarsAres0221/tv-iptv-zj`（每日自动验证：跟随重定向 + 真实分片下载 + **假直播/固定切片剔除**）。
 
-这些文件不通过 config.json 的 lives 加载，而是在 App 内 **设置 → 直播地址 → 添加直播源** 里直接登记：
+| 文件 | 频道数 | 内容 |
+|---|---|---|
+| cctv.txt | 19 | CCTV-1～17 + 4K + 5+ |
+| weishi.txt | 35 | 各省卫视 |
+| zhejiang.txt | 38 | 浙江省级 10 台（含之江纪录/好易购）+ 浙江地市/县台 28 个 |
 
-| 源名 | 地址 |
-|---|---|
-| 央视 | https://cdn.jsdelivr.net/gh/MarsAres0221/tvbox-config@master/live/cctv.txt |
-| 卫视 | https://cdn.jsdelivr.net/gh/MarsAres0221/tvbox-config@master/live/weishi.txt |
-| 浙江本地 | https://cdn.jsdelivr.net/gh/MarsAres0221/tvbox-config@master/live/zhejiang.txt |
+## 登记方式（二选一）
 
-原因：影视仓一份配置只能是「多仓索引（urls）」或「单配置（sites+lives）」二选一；日检用的是多仓 DC.json，
-带 lives 会冲突。独立登记后换任何点播配置都不影响直播。
+**方式 A：本仓库地址（jsDelivr，更新后需 purge 缓存）**
+- `https://cdn.jsdelivr.net/gh/MarsAres0221/tvbox-config@master/live/cctv.txt`
+- `https://cdn.jsdelivr.net/gh/MarsAres0221/tvbox-config@master/live/weishi.txt`
+- `https://cdn.jsdelivr.net/gh/MarsAres0221/tvbox-config@master/live/zhejiang.txt`
 
-更新流程：重跑 `live-sources.ps1` → `rebuild-fragment.ps1` 生成 txt → 推到本仓库 → App 端地址不变，自动生效。
+**方式 B：Pages 直链（推荐，缓存仅 10 分钟，实时同步）**
+- `https://marsares0221.github.io/tv-iptv-zj/cctv.txt`
+- `https://marsares0221.github.io/tv-iptv-zj/weishi.txt`
+- `https://marsares0221.github.io/tv-iptv-zj/zhejiang.txt`
+
+## 填写位置
+
+打开影视仓 → **设置 → 直播地址 → 添加直播源** → 粘贴上面任意一个地址。
+（不要填在“配置地址”里——那里只放 `DC.json` 点播多仓。）
